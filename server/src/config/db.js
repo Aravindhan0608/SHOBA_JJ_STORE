@@ -8,6 +8,7 @@ const MONGO_URI_RE = /^mongodb(\+srv)?:\/\/.+/i;
 const PLACEHOLDER_TOKEN_RE = /<[^>]+>/;
 
 let listenersBound = false;
+let connectPromise = null;
 
 export function sanitizeMongoErrorMessage(message = '') {
   return String(message).replace(/mongodb(\+srv)?:\/\/[^\s'"]+/gi, '[REDACTED_URI]');
@@ -49,20 +50,33 @@ export async function connectDB(uri = env.MONGODB_URI) {
     throw new Error('Invalid MONGODB_URI format. Expected a valid mongodb:// or mongodb+srv:// URI.');
   }
 
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
   bindConnectionListeners();
 
-  try {
-    await mongoose.connect(trimmed, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    const dbName = mongoose.connection.name || 'database';
-    console.log(`MongoDB connected (${dbName}).`);
-    return mongoose.connection;
-  } catch (err) {
-    const safeMessage = sanitizeMongoErrorMessage(err?.message || 'Connection failed');
-    console.error('MongoDB connection failed:', safeMessage);
-    throw new Error(`MongoDB connection failed: ${safeMessage}`);
+  if (!connectPromise) {
+    connectPromise = mongoose
+      .connect(trimmed, {
+        serverSelectionTimeoutMS: 5000,
+      })
+      .then(() => {
+        const dbName = mongoose.connection.name || 'database';
+        console.log(`MongoDB connected (${dbName}).`);
+        return mongoose.connection;
+      })
+      .catch((err) => {
+        const safeMessage = sanitizeMongoErrorMessage(err?.message || 'Connection failed');
+        console.error('MongoDB connection failed:', safeMessage);
+        throw new Error(`MongoDB connection failed: ${safeMessage}`);
+      })
+      .finally(() => {
+        connectPromise = null;
+      });
   }
+
+  return connectPromise;
 }
 
 export async function disconnectDB() {
