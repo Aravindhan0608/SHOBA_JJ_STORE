@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-obsidian text-ivory font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { @apply font-display text-ivory; }
+  h1, h2 { letter-spacing: -0.01em; }
+  /* Playfair defaults to old-style figures; lining numerals look cleaner in headings. */
+  h1, h2, h3, h4, .font-display { font-variant-numeric: lining-nums; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold; }
+}
+
+@layer components {
+  .section-pad { @apply py-16 md:py-24; }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold-light;
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
