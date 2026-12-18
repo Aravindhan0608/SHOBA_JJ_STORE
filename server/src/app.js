@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { env } from './config/env.js';
 import { connectDB } from './config/db.js';
+import { isTrustedOrigin } from './middlewares/originGuard.js';
 import { apiLimiter } from './middlewares/rateLimiter.js';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import apiRouter from './routes/index.js';
@@ -45,7 +46,12 @@ async function ensureDatabaseMiddleware(req, _res, next) {
 app.use(helmet());
 app.use(
   cors({
-    origin: env.CLIENT_URL,
+    origin(requestOrigin, callback) {
+      if (!requestOrigin || isTrustedOrigin(requestOrigin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     credentials: true,
   })
 );
