@@ -12,7 +12,7 @@ import apiRouter from './routes/index.js';
 const app = express();
 
 // Trust only the single immediate reverse proxy hop on direct Vercel deployments.
-if (process.env.VERCEL || env.NODE_ENV === 'production') {
+if (process.env.VERCEL === '1') {
   app.set('trust proxy', 1);
 }
 

@@ -1,5 +1,6 @@
-import { after, before, describe, it } from 'node:test';
+import { after, afterEach, before, beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
 import jwt from 'jsonwebtoken';
 
 // Configure deterministic test-only environment before importing app/env modules.
@@ -267,5 +268,196 @@ describe('Phase 4.4D rate-limit bucket separation & security', () => {
     });
     assert.equal(otherAdmin.status, 503);
     assert.equal(getRateRemaining(otherAdmin), 599);
+  });
+});
+
+const ISOLATED_SCRIPT_TIMEOUT_MS = 10_000;
+
+function runIsolatedAppScript(script, envOverrides = {}, timeoutMs = ISOLATED_SCRIPT_TIMEOUT_MS) {
+  return new Promise((resolve, reject) => {
+    const childEnv = {
+      ...process.env,
+      JWT_SECRET: 'test-only-signing-key-at-least-32-chars-long',
+      COOKIE_NAME: 'shoba_admin_token',
+      MONGODB_URI: '',
+      ...envOverrides,
+    };
+
+    if (!Object.prototype.hasOwnProperty.call(envOverrides, 'VERCEL')) {
+      delete childEnv.VERCEL;
+    }
+
+    const child = spawn(process.execPath, ['--input-type=module', '-'], {
+      cwd: process.cwd(),
+      env: childEnv,
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+
+    let stdout = '';
+    let stderr = '';
+    let settled = false;
+
+    const finish = (handler, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      handler(value);
+    };
+
+    const timer = setTimeout(() => {
+      if (child.exitCode === null && child.signalCode === null && !child.killed) {
+        child.kill();
+      }
+      finish(reject, new Error(`Isolated test child process timed out after ${timeoutMs}ms.`));
+    }, timeoutMs);
+
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+    });
+    child.stdin.on('error', () => {});
+    child.once('error', (err) => finish(reject, err));
+    child.once('close', (code) => {
+      finish(resolve, { code, stdout: stdout.trim(), stderr: stderr.trim() });
+    });
+
+    child.stdin.end(script);
+  });
+}
+
+describe('RL-CODE-01 Express trust proxy configuration', () => {
+  let savedEnv;
+
+  beforeEach(() => {
+    savedEnv = { ...process.env };
+  });
+
+  afterEach(() => {
+    for (const key of Object.keys(process.env)) {
+      if (!Object.prototype.hasOwnProperty.call(savedEnv, key)) {
+        delete process.env[key];
+      }
+    }
+    Object.assign(process.env, savedEnv);
+  });
+
+  it('keeps trust proxy disabled in test environment when VERCEL is unset', () => {
+    assert.equal(app.get('trust proxy'), false);
+  });
+
+  it('keeps trust proxy disabled in NODE_ENV=production when VERCEL is not set', async () => {
+    const result = await runIsolatedAppScript(
+      `
+      import assert from 'node:assert/strict';
+      import app from './server/src/app.js';
+
+      assert.equal(app.get('trust proxy'), false);
+      const s = await new Promise((resolve) => {
+        const srv = app.listen(0, '127.0.0.1', () => resolve(srv));
+      });
+      try {
+        const { port } = s.address();
+        const url = 'http://127.0.0.1:' + port + '/api/contact';
+        for (let i = 0; i < 10; i += 1) {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Forwarded-For': '203.0.113.' + (i + 10),
+            },
+            body: JSON.stringify({}),
+          });
+          assert.equal(res.status, 400);
+        }
+        // Distinct X-Forwarded-For values must NOT bypass socket-IP limiting when trust proxy is false
+        const eleventh = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Forwarded-For': '198.51.100.99',
+          },
+          body: JSON.stringify({}),
+        });
+        assert.equal(eleventh.status, 429);
+        console.log('OK');
+      } finally {
+        await new Promise((resolve) => s.close(resolve));
+      }
+      `,
+      {
+        NODE_ENV: 'production',
+        CLIENT_URL: 'https://shobajjstore.vercel.app',
+      }
+    );
+
+    assert.equal(result.code, 0, result.stderr || result.stdout);
+    assert.equal(result.stdout.split(/\r?\n/).pop(), 'OK');
+  });
+
+  it('enables trust proxy: 1 when VERCEL=1 and derives client IP via single right-most proxy hop', async () => {
+    const result = await runIsolatedAppScript(
+      `
+      import assert from 'node:assert/strict';
+      import app from './server/src/app.js';
+
+      assert.equal(app.get('trust proxy'), 1);
+      const s = await new Promise((resolve) => {
+        const srv = app.listen(0, '127.0.0.1', () => resolve(srv));
+      });
+      try {
+        const { port } = s.address();
+        const url = 'http://127.0.0.1:' + port + '/api/contact';
+
+        // 10 requests from client 203.0.113.10 exhaust only that client's contactLimiter bucket
+        for (let i = 0; i < 10; i += 1) {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Forwarded-For': '203.0.113.10',
+            },
+            body: JSON.stringify({}),
+          });
+          assert.equal(res.status, 400);
+        }
+
+        // Request with spoofed leftmost IP but same immediate Vercel edge hop (203.0.113.10) must still be rate-limited
+        const spoofed = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Forwarded-For': '192.0.2.50, 203.0.113.10',
+          },
+          body: JSON.stringify({}),
+        });
+        assert.equal(spoofed.status, 429);
+
+        // Distinct client IP behind Vercel edge keeps an independent bucket
+        const otherClient = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Forwarded-For': '198.51.100.20',
+          },
+          body: JSON.stringify({}),
+        });
+        assert.equal(otherClient.status, 400);
+
+        console.log('OK');
+      } finally {
+        await new Promise((resolve) => s.close(resolve));
+      }
+      `,
+      {
+        NODE_ENV: 'production',
+        CLIENT_URL: 'https://shobajjstore.vercel.app',
+        VERCEL: '1',
+      }
+    );
+
+    assert.equal(result.code, 0, result.stderr || result.stdout);
+    assert.equal(result.stdout.split(/\r?\n/).pop(), 'OK');
   });
 });
