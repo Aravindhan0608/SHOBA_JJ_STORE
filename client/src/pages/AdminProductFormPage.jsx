@@ -43,14 +43,14 @@ export default function AdminProductFormPage() {
       <div>
         <Link
           to="/admin/products"
-          className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-silver transition-colors hover:text-gold-light"
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#5B564E] transition-colors hover:text-[#8C6A1D]"
         >
           <ArrowLeft size={16} />
           <span>Back to Products</span>
         </Link>
-        <p className="eyebrow mt-4">Catalog</p>
-        <h1 className="mt-1.5 font-display text-3xl font-semibold sm:text-4xl">Add New Product</h1>
-        <p className="mt-1.5 text-sm text-silver">
+        <p className="eyebrow mt-4 !text-[#8C6A1D]">Catalog</p>
+        <h1 className="mt-1.5 font-display text-3xl font-semibold !text-[#181613] sm:text-4xl">Add New Product</h1>
+        <p className="mt-1.5 text-sm text-[#5B564E]">
           Create a new store product with weight variants, pricing, and stock counts.
         </p>
       </div>

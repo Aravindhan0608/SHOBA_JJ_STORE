@@ -103,8 +103,8 @@ export function buildVariantsPayload(variants) {
 }
 
 const inputClass = (hasError) =>
-  `mt-1.5 w-full min-h-[46px] rounded-xl border bg-obsidian px-3.5 py-2.5 text-base text-ivory placeholder:text-silver/70 transition-colors focus:outline-none sm:text-sm ${
-    hasError ? 'border-red-400 focus:border-red-400' : 'border-line focus:border-gold'
+  `mt-1.5 w-full min-h-[46px] rounded-xl border bg-white px-3.5 py-2.5 text-base text-[#181613] placeholder:text-[#8A8378] transition-colors focus:outline-none sm:text-sm ${
+    hasError ? 'border-red-500 focus:border-red-500' : 'border-[#DDD5C4] focus:border-[#C9A244]'
   }`;
 
 export default function VariantFields({
@@ -124,14 +124,14 @@ export default function VariantFields({
   return (
     <section
       aria-labelledby="product-variants-heading"
-      className="space-y-4 rounded-2xl border border-line bg-charcoal p-5 shadow-card sm:p-7"
+      className="space-y-4 rounded-2xl border border-[#EAE4D7] bg-[#FAF8F3] p-5 shadow-[0_2px_12px_rgba(24,22,19,0.04)] sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="product-variants-heading" className="font-display text-xl font-semibold text-ivory">
+          <h2 id="product-variants-heading" className="font-display text-xl font-semibold !text-[#181613]">
             Weight Variants
           </h2>
-          <p className="mt-1 text-xs text-silver">
+          <p className="mt-1 text-xs text-[#5B564E]">
             Add at least one pack weight (e.g. 250g, 500g) with price in INR and stock count.
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function VariantFields({
           type="button"
           onClick={onAddVariant}
           disabled={disabled}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-gold/40 bg-obsidian px-4 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-obsidian disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#C9A244]/85 bg-white px-4 py-1.5 text-xs font-semibold text-[#85641A] transition-colors hover:border-[#C9A244] hover:bg-[#C9A244] hover:text-[#141311] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus size={14} />
           <span>Add Variant</span>
@@ -147,7 +147,7 @@ export default function VariantFields({
       </div>
 
       {submittedOnce && summaryError && (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="text-xs text-red-600">
           {summaryError}
         </p>
       )}
@@ -181,11 +181,11 @@ export default function VariantFields({
               key={rowKey}
               role="group"
               aria-label={`Variant ${idx + 1}`}
-              className="grid grid-cols-1 gap-3 rounded-xl border border-line bg-obsidian/50 p-4 sm:grid-cols-12 sm:items-start"
+              className="grid grid-cols-1 gap-3 rounded-xl border border-[#EAE4D7] bg-white p-4 sm:grid-cols-12 sm:items-start"
             >
               <div className="sm:col-span-4">
-                <label htmlFor={weightInputId} className="text-xs font-medium text-silver">
-                  Weight <span aria-hidden="true" className="text-gold-light">*</span>
+                <label htmlFor={weightInputId} className="text-xs font-medium text-[#5B564E]">
+                  Weight <span aria-hidden="true" className="text-[#8C6A1D]">*</span>
                 </label>
                 <input
                   id={weightInputId}
@@ -203,15 +203,15 @@ export default function VariantFields({
                   className={inputClass(Boolean(weightErr))}
                 />
                 {weightErr && (
-                  <p id={weightErrorId} role="alert" className="mt-1 text-xs text-red-400">
+                  <p id={weightErrorId} role="alert" className="mt-1 text-xs text-red-600">
                     {weightErr}
                   </p>
                 )}
               </div>
 
               <div className="sm:col-span-3">
-                <label htmlFor={priceInputId} className="text-xs font-medium text-silver">
-                  Price (₹) <span aria-hidden="true" className="text-gold-light">*</span>
+                <label htmlFor={priceInputId} className="text-xs font-medium text-[#5B564E]">
+                  Price (₹) <span aria-hidden="true" className="text-[#8C6A1D]">*</span>
                 </label>
                 <input
                   id={priceInputId}
@@ -231,15 +231,15 @@ export default function VariantFields({
                   className={`${inputClass(Boolean(priceErr))} tabular-nums`}
                 />
                 {priceErr && (
-                  <p id={priceErrorId} role="alert" className="mt-1 text-xs text-red-400">
+                  <p id={priceErrorId} role="alert" className="mt-1 text-xs text-red-600">
                     {priceErr}
                   </p>
                 )}
               </div>
 
               <div className="sm:col-span-3">
-                <label htmlFor={stockInputId} className="text-xs font-medium text-silver">
-                  Stock <span aria-hidden="true" className="text-gold-light">*</span>
+                <label htmlFor={stockInputId} className="text-xs font-medium text-[#5B564E]">
+                  Stock <span aria-hidden="true" className="text-[#8C6A1D]">*</span>
                 </label>
                 <input
                   id={stockInputId}
@@ -259,7 +259,7 @@ export default function VariantFields({
                   className={`${inputClass(Boolean(stockErr))} tabular-nums`}
                 />
                 {stockErr && (
-                  <p id={stockErrorId} role="alert" className="mt-1 text-xs text-red-400">
+                  <p id={stockErrorId} role="alert" className="mt-1 text-xs text-red-600">
                     {stockErr}
                   </p>
                 )}
@@ -276,7 +276,7 @@ export default function VariantFields({
                       ? 'At least one weight variant is required.'
                       : removeTargetLabel
                   }
-                  className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-line px-3 py-2 text-xs font-medium text-silver transition-colors hover:border-red-400/60 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-[#DDD5C4] bg-white px-3 py-2 text-xs font-medium text-[#5B564E] transition-colors hover:border-red-400 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Trash2 size={14} />
                   <span className="sm:hidden">Remove</span>

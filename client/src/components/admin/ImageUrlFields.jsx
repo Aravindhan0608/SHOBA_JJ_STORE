@@ -110,9 +110,9 @@ export function ImageUrlPreview({ url, altText, initialLoadState }) {
 
   return (
     <div className="flex shrink-0 items-center gap-3">
-      <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/25 bg-obsidian">
+      <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2D6B8] bg-[#FAF8F3]">
         {!isValid && (
-          <div className="flex flex-col items-center justify-center text-silver/60">
+          <div className="flex flex-col items-center justify-center text-[#8A8378]">
             <ImageIcon size={18} aria-hidden="true" />
           </div>
         )}
@@ -121,7 +121,7 @@ export function ImageUrlPreview({ url, altText, initialLoadState }) {
           <div
             role="status"
             aria-label="Image preview failed to load"
-            className="flex flex-col items-center justify-center px-1 text-center text-amber-300"
+            className="flex flex-col items-center justify-center px-1 text-center text-amber-700"
           >
             <ImageOff size={16} aria-hidden="true" />
             <span className="mt-0.5 text-[10px] leading-tight">Unavailable</span>
@@ -144,16 +144,16 @@ export function ImageUrlPreview({ url, altText, initialLoadState }) {
       </div>
 
       <div className="min-w-0 sm:hidden">
-        {!trimmed && <p className="text-xs text-silver">No URL entered</p>}
-        {trimmed && !isValid && <p className="text-xs text-red-400">Invalid URL</p>}
+        {!trimmed && <p className="text-xs text-[#6B645A]">No URL entered</p>}
+        {trimmed && !isValid && <p className="text-xs text-red-600">Invalid URL</p>}
         {isValid && loadState === 'loading' && (
-          <p className="text-xs text-silver">Loading preview...</p>
+          <p className="text-xs text-[#6B645A]">Loading preview...</p>
         )}
         {isValid && loadState === 'loaded' && (
-          <p className="text-xs text-emerald-300">Preview ready</p>
+          <p className="text-xs text-emerald-700">Preview ready</p>
         )}
         {isValid && loadState === 'error' && (
-          <p className="text-xs text-amber-300">Preview unavailable</p>
+          <p className="text-xs text-amber-700">Preview unavailable</p>
         )}
       </div>
     </div>
@@ -161,8 +161,8 @@ export function ImageUrlPreview({ url, altText, initialLoadState }) {
 }
 
 const inputClass = (hasError) =>
-  `w-full min-h-[46px] rounded-xl border bg-obsidian px-3.5 py-2.5 text-base text-ivory placeholder:text-silver/70 transition-colors focus:outline-none sm:text-sm ${
-    hasError ? 'border-red-400 focus:border-red-400' : 'border-line focus:border-gold'
+  `w-full min-h-[46px] rounded-xl border bg-white px-3.5 py-2.5 text-base text-[#181613] placeholder:text-[#8A8378] transition-colors focus:outline-none sm:text-sm ${
+    hasError ? 'border-red-500 focus:border-red-500' : 'border-[#DDD5C4] focus:border-[#C9A244]'
   }`;
 
 export default function ImageUrlFields({
@@ -185,14 +185,14 @@ export default function ImageUrlFields({
   return (
     <section
       aria-labelledby="product-images-heading"
-      className="space-y-4 rounded-2xl border border-line bg-charcoal p-5 shadow-card sm:p-7"
+      className="space-y-4 rounded-2xl border border-[#EAE4D7] bg-[#FAF8F3] p-5 shadow-[0_2px_12px_rgba(24,22,19,0.04)] sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="product-images-heading" className="font-display text-xl font-semibold text-ivory">
+          <h2 id="product-images-heading" className="font-display text-xl font-semibold !text-[#181613]">
             Product Image URLs
           </h2>
-          <p className="mt-1 text-xs text-silver">
+          <p className="mt-1 text-xs text-[#5B564E]">
             Paste up to {maxImages} valid HTTP or HTTPS image URLs ({nonEmptyCount}/{maxImages} set). The first image is used as the primary product image.
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function ImageUrlFields({
           type="button"
           onClick={onAddImage}
           disabled={!canAddMore}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-gold/40 bg-obsidian px-4 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-obsidian disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#C9A244]/85 bg-white px-4 py-1.5 text-xs font-semibold text-[#85641A] transition-colors hover:border-[#C9A244] hover:bg-[#C9A244] hover:text-[#141311] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus size={14} />
           <span>Add Image URL</span>
@@ -208,7 +208,7 @@ export default function ImageUrlFields({
       </div>
 
       {submittedOnce && summaryError && (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="text-xs text-red-600">
           {summaryError}
         </p>
       )}
@@ -235,14 +235,14 @@ export default function ImageUrlFields({
           return (
             <div
               key={rowKey}
-              className="flex flex-col gap-3 rounded-xl border border-line bg-obsidian/40 p-3.5 sm:flex-row sm:items-start"
+              className="flex flex-col gap-3 rounded-xl border border-[#EAE4D7] bg-white p-3.5 sm:flex-row sm:items-start"
             >
               <ImageUrlPreview url={rawUrl} altText={previewAlt} />
 
               <div className="min-w-0 flex-1">
-                <label htmlFor={inputId} className="mb-1.5 block text-xs font-medium text-silver">
+                <label htmlFor={inputId} className="mb-1.5 block text-xs font-medium text-[#5B564E]">
                   Image URL {idx + 1}
-                  {idx === 0 && <span className="ml-1.5 text-gold-light">(Primary)</span>}
+                  {idx === 0 && <span className="ml-1.5 text-[#8C6A1D]">(Primary)</span>}
                 </label>
                 <input
                   id={inputId}
@@ -258,13 +258,13 @@ export default function ImageUrlFields({
                   className={inputClass(Boolean(imgErr))}
                 />
                 {imgErr ? (
-                  <p id={errorId} role="alert" className="mt-1.5 text-xs text-red-400">
+                  <p id={errorId} role="alert" className="mt-1.5 text-xs text-red-600">
                     {imgErr}
                   </p>
                 ) : (
                   trimmed &&
                   isSafeHttpUrl(trimmed) && (
-                    <p className="mt-1 hidden text-xs text-silver sm:block">
+                    <p className="mt-1 hidden text-xs text-[#6B645A] sm:block">
                       Valid URL format. Preview shows live load status.
                     </p>
                   )
@@ -278,7 +278,7 @@ export default function ImageUrlFields({
                   disabled={disabled || isOnlyEmptyRow}
                   aria-label={removeLabel}
                   title={isOnlyEmptyRow ? 'At least one URL field stays available.' : removeLabel}
-                  className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line px-3.5 text-xs font-medium text-silver transition-colors hover:border-red-400/60 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#DDD5C4] bg-white px-3.5 text-xs font-medium text-[#5B564E] transition-colors hover:border-red-400 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Trash2 size={14} />
                   <span className="sm:hidden">{images.length <= 1 && rawUrl !== '' ? 'Clear' : 'Remove'}</span>

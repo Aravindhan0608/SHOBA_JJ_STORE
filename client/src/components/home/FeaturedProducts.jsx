@@ -58,7 +58,7 @@ export default function FeaturedProducts() {
   }, [loadFeatured, refreshTick]);
 
   return (
-    <section className="section-pad">
+    <section className="section-pad bg-white">
       <Container>
         <SectionHeading
           eyebrow="Featured Products"
@@ -71,20 +71,20 @@ export default function FeaturedProducts() {
             role="status"
             aria-live="polite"
             aria-busy="true"
-            className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
           >
             {[0, 1, 2, 3].map((slot) => (
-              <div key={slot} className="animate-pulse overflow-hidden rounded-none border border-line bg-charcoal shadow-card">
-                <div className="aspect-square w-full bg-obsidian-900" />
-                <div className="space-y-3 p-4 sm:p-5">
-                  <div className="h-3 w-20 bg-obsidian-700" />
-                  <div className="h-5 w-3/4 bg-obsidian-700" />
-                  <div className="h-3.5 w-full bg-obsidian-700" />
-                  <div className="pt-2 flex gap-2">
-                    <div className="h-8 w-16 rounded-full bg-obsidian-700" />
-                    <div className="h-8 w-16 rounded-full bg-obsidian-700" />
+              <div key={slot} className="animate-pulse overflow-hidden border border-[#EAE4D7] bg-white shadow-[0_2px_10px_rgba(24,22,19,0.04)]">
+                <div className="aspect-square w-full bg-[#F5F1E8]" />
+                <div className="space-y-2.5 p-2.5 min-[375px]:p-3 sm:space-y-3 sm:p-5">
+                  <div className="h-3 w-20 bg-[#EAE4D7]" />
+                  <div className="h-5 w-3/4 bg-[#EAE4D7]" />
+                  <div className="h-3.5 w-full bg-[#EFECE4]" />
+                  <div className="flex gap-2 pt-2">
+                    <div className="h-8 w-16 rounded-full bg-[#EFECE4]" />
+                    <div className="h-8 w-16 rounded-full bg-[#EFECE4]" />
                   </div>
-                  <div className="mt-2 h-12 w-full rounded-full bg-obsidian-700" />
+                  <div className="mt-2 h-12 w-full rounded-full bg-[#EFECE4]" />
                 </div>
               </div>
             ))}
@@ -95,13 +95,13 @@ export default function FeaturedProducts() {
         {!loading && error && (
           <div
             role="alert"
-            className="mt-12 flex flex-col gap-4 rounded-2xl border border-red-500/40 bg-red-950/50 p-6 sm:flex-row sm:items-center sm:justify-between"
+            className="mt-12 flex flex-col gap-4 rounded-2xl border border-red-200 bg-red-50 p-6 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex items-start gap-3 text-sm text-red-200">
-              <TriangleAlert size={20} className="mt-0.5 shrink-0" />
+            <div className="flex items-start gap-3 text-sm text-red-800">
+              <TriangleAlert size={20} className="mt-0.5 shrink-0 text-red-600" />
               <div>
-                <p className="font-semibold text-ivory">Could not load featured products</p>
-                <p className="mt-1 text-red-200/90">{error}</p>
+                <p className="font-semibold text-red-950">Could not load featured products</p>
+                <p className="mt-1 text-red-800">{error}</p>
               </div>
             </div>
             <Button
@@ -117,9 +117,9 @@ export default function FeaturedProducts() {
         )}
 
         {!loading && !error && featured.length > 0 && (
-          <div className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {featured.map((p, i) => (
-              <Reveal key={p._id || p.id || p.slug} delay={i * 80} className="h-full">
+              <Reveal key={p._id || p.id || p.slug} delay={i * 80} className="h-full min-w-0">
                 <ProductCard product={p} />
               </Reveal>
             ))}
@@ -129,17 +129,17 @@ export default function FeaturedProducts() {
         {!loading && !error && featured.length === 0 && (
           <div
             role="status"
-            className="mt-12 rounded-2xl border border-dashed border-line bg-charcoal px-6 py-12 text-center"
+            className="mt-12 rounded-2xl border border-dashed border-[#DFD7C6] bg-[#FAF8F3] px-6 py-12 text-center"
           >
-            <h3 className="text-xl font-semibold text-ivory">Featured picks coming soon</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm text-silver">
+            <h3 className="text-xl font-semibold !text-[#181613]">Featured picks coming soon</h3>
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#5B564E]">
               Explore our full collection to browse all available products.
             </p>
           </div>
         )}
 
         <div className="mt-12 text-center">
-          <Button to="/shop" variant="outline">Browse Full Collection</Button>
+          <Button to="/shop" variant="gold-outline">Browse Full Collection</Button>
         </div>
       </Container>
     </section>

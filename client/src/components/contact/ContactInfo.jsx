@@ -26,7 +26,7 @@ export default function ContactInfo() {
       icon: Phone,
       label: 'Phone',
       node: telHref ? (
-        <a href={telHref} className="transition-colors hover:text-gold-light">{contact.phone}</a>
+        <a href={telHref} className="inline-flex min-h-[44px] items-center py-2 transition-colors hover:text-[#8C6A1D] sm:min-h-0 sm:py-0">{contact.phone}</a>
       ) : (
         <span>{contact.phone}</span>
       ),
@@ -35,7 +35,7 @@ export default function ContactInfo() {
       icon: Mail,
       label: 'Email',
       node: mailHref ? (
-        <a href={mailHref} className="break-all transition-colors hover:text-gold-light">{contact.email}</a>
+        <a href={mailHref} className="inline-flex min-h-[44px] items-center break-all py-2 transition-colors hover:text-[#8C6A1D] sm:min-h-0 sm:py-0">{contact.email}</a>
       ) : (
         <span className="break-all">{contact.email}</span>
       ),
@@ -45,16 +45,16 @@ export default function ContactInfo() {
   ];
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-obsidian-950 p-6 text-ivory shadow-card sm:p-10">
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2D6B8] bg-[#FAF8F3] p-6 text-[#181613] shadow-[0_2px_14px_rgba(24,22,19,0.04)] sm:p-10">
       <div>
-        <h2 className="text-2xl font-semibold !text-ivory sm:text-3xl">Contact details</h2>
-        <ul className="mt-8 space-y-6">
+        <h2 className="text-2xl font-semibold !text-[#181613] sm:text-3xl">Contact details</h2>
+        <ul className="mt-8 space-y-4 sm:space-y-6">
           {rows.map(({ icon: Icon, label, node }) => (
             <li key={label} className="flex gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-charcoal text-gold-light"><Icon size={18} /></span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#E2D6B8] bg-white text-[#8C6A1D]"><Icon size={18} /></span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">{label}</p>
-                <div className="mt-1 text-sm leading-relaxed text-ivory/90">{node}</div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8C6A1D]">{label}</p>
+                <div className="mt-1 text-sm leading-relaxed text-[#5B564E]">{node}</div>
               </div>
             </li>
           ))}
@@ -65,11 +65,11 @@ export default function ContactInfo() {
           href={whatsappLink(`Hello ${siteConfig.name}, I would like to know more about your products.`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-9 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-obsidian transition-colors hover:bg-gold-light"
+          className="mt-9 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#C9A244] px-7 py-3.5 text-sm font-semibold text-[#141311] transition-colors hover:bg-[#B89135]"
         >
           <MessageCircle size={18} /> Chat on WhatsApp
         </a>
-        <p className="mt-4 text-xs text-silver/80">Contact details are placeholders for the demo.</p>
+        <p className="mt-4 text-xs text-[#736D63]">Contact details are placeholders for the demo.</p>
       </div>
     </div>
   );

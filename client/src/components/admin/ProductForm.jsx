@@ -148,8 +148,8 @@ export function mapProductToFormValues(product) {
 }
 
 const fieldCls = (hasError) =>
-  `mt-1.5 w-full min-h-[46px] rounded-xl border bg-obsidian px-3.5 py-2.5 text-base text-ivory placeholder:text-silver/70 transition-colors focus:outline-none sm:text-sm ${
-    hasError ? 'border-red-400 focus:border-red-400' : 'border-line focus:border-gold'
+  `mt-1.5 w-full min-h-[46px] rounded-xl border bg-white px-3.5 py-2.5 text-base text-[#181613] placeholder:text-[#8A8378] transition-colors focus:outline-none sm:text-sm ${
+    hasError ? 'border-red-500 focus:border-red-500' : 'border-[#DDD5C4] focus:border-[#C9A244]'
   }`;
 
 export default function ProductForm({
@@ -280,13 +280,13 @@ export default function ProductForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-7">
       {/* Basic Product Details */}
-      <section className="space-y-5 rounded-2xl border border-line bg-charcoal p-5 shadow-card sm:p-7">
-        <h2 className="font-display text-xl font-semibold text-ivory">Basic Details</h2>
+      <section className="space-y-5 rounded-2xl border border-[#EAE4D7] bg-[#FAF8F3] p-5 shadow-[0_2px_12px_rgba(24,22,19,0.04)] sm:p-7">
+        <h2 className="font-display text-xl font-semibold !text-[#181613]">Basic Details</h2>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div>
-            <label htmlFor="product-name" className="text-sm font-medium text-ivory">
-              Product Name <span aria-hidden="true" className="text-gold-light">*</span>
+            <label htmlFor="product-name" className="text-sm font-medium text-[#181613]">
+              Product Name <span aria-hidden="true" className="text-[#8C6A1D]">*</span>
             </label>
             <input
               ref={nameRef}
@@ -304,15 +304,15 @@ export default function ProductForm({
               className={fieldCls(showFieldError('name'))}
             />
             {showFieldError('name') && (
-              <p id="product-name-error" role="alert" className="mt-1.5 text-xs text-red-400">
+              <p id="product-name-error" role="alert" className="mt-1.5 text-xs text-red-600">
                 {showFieldError('name')}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="product-slug" className="text-sm font-medium text-ivory">
-              Slug <span aria-hidden="true" className="text-gold-light">*</span>
+            <label htmlFor="product-slug" className="text-sm font-medium text-[#181613]">
+              Slug <span aria-hidden="true" className="text-[#8C6A1D]">*</span>
             </label>
             <input
               ref={slugRef}
@@ -331,11 +331,11 @@ export default function ProductForm({
               aria-describedby={effectiveSlugError ? 'product-slug-error' : 'product-slug-hint'}
               className={fieldCls(effectiveSlugError)}
             />
-            <p id="product-slug-hint" className="mt-1 text-xs text-silver">
+            <p id="product-slug-hint" className="mt-1 text-xs text-[#6B645A]">
               Lowercase letters, numbers, and hyphens only.
             </p>
             {effectiveSlugError && (
-              <p id="product-slug-error" role="alert" className="mt-1 text-xs text-red-400">
+              <p id="product-slug-error" role="alert" className="mt-1 text-xs text-red-600">
                 {effectiveSlugError}
               </p>
             )}
@@ -344,8 +344,8 @@ export default function ProductForm({
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <div>
-            <label htmlFor="product-category" className="text-sm font-medium text-ivory">
-              Category <span aria-hidden="true" className="text-gold-light">*</span>
+            <label htmlFor="product-category" className="text-sm font-medium text-[#181613]">
+              Category <span aria-hidden="true" className="text-[#8C6A1D]">*</span>
             </label>
             <select
               ref={categoryRef}
@@ -359,24 +359,24 @@ export default function ProductForm({
               aria-describedby={showFieldError('category') ? 'product-category-error' : undefined}
               className={fieldCls(showFieldError('category'))}
             >
-              <option value="" className="bg-charcoal text-ivory">
+              <option value="" className="bg-white text-[#181613]">
                 Select a category
               </option>
               {categories.map((c) => (
-                <option key={c.slug} value={c.slug} className="bg-charcoal text-ivory">
+                <option key={c.slug} value={c.slug} className="bg-white text-[#181613]">
                   {c.name}
                 </option>
               ))}
             </select>
             {showFieldError('category') && (
-              <p id="product-category-error" role="alert" className="mt-1.5 text-xs text-red-400">
+              <p id="product-category-error" role="alert" className="mt-1.5 text-xs text-red-600">
                 {showFieldError('category')}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="product-rating" className="text-sm font-medium text-ivory">
+            <label htmlFor="product-rating" className="text-sm font-medium text-[#181613]">
               Rating (0–5)
             </label>
             <input
@@ -393,14 +393,14 @@ export default function ProductForm({
               className={fieldCls(showFieldError('rating'))}
             />
             {showFieldError('rating') && (
-              <p role="alert" className="mt-1.5 text-xs text-red-400">
+              <p role="alert" className="mt-1.5 text-xs text-red-600">
                 {showFieldError('rating')}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="product-reviews" className="text-sm font-medium text-ivory">
+            <label htmlFor="product-reviews" className="text-sm font-medium text-[#181613]">
               Reviews Count
             </label>
             <input
@@ -416,7 +416,7 @@ export default function ProductForm({
               className={fieldCls(showFieldError('reviews'))}
             />
             {showFieldError('reviews') && (
-              <p role="alert" className="mt-1.5 text-xs text-red-400">
+              <p role="alert" className="mt-1.5 text-xs text-red-600">
                 {showFieldError('reviews')}
               </p>
             )}
@@ -424,8 +424,8 @@ export default function ProductForm({
         </div>
 
         <div>
-          <label htmlFor="product-description" className="text-sm font-medium text-ivory">
-            Description <span aria-hidden="true" className="text-gold-light">*</span>
+          <label htmlFor="product-description" className="text-sm font-medium text-[#181613]">
+            Description <span aria-hidden="true" className="text-[#8C6A1D]">*</span>
           </label>
           <textarea
             ref={descriptionRef}
@@ -444,33 +444,33 @@ export default function ProductForm({
           />
           <div className="mt-1 flex items-center justify-between gap-2">
             {showFieldError('description') ? (
-              <p id="product-description-error" role="alert" className="text-xs text-red-400">
+              <p id="product-description-error" role="alert" className="text-xs text-red-600">
                 {showFieldError('description')}
               </p>
             ) : (
-              <span className="text-xs text-silver">Minimum 10 characters.</span>
+              <span className="text-xs text-[#6B645A]">Minimum 10 characters.</span>
             )}
-            <span className="text-xs text-silver">{values.description.trim().length}/2000</span>
+            <span className="text-xs text-[#6B645A]">{values.description.trim().length}/2000</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-6 pt-1">
-          <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-ivory">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 py-2 text-sm text-[#181613]">
             <input
               type="checkbox"
               checked={values.isActive}
               onChange={(e) => setValues((p) => ({ ...p, isActive: e.target.checked }))}
-              className="h-4 w-4 rounded border-line bg-obsidian accent-gold"
+              className="h-4 w-4 rounded border-[#DDD5C4] bg-white accent-[#C9A244]"
             />
             <span>Active (visible in storefront)</span>
           </label>
 
-          <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-ivory">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 py-2 text-sm text-[#181613]">
             <input
               type="checkbox"
               checked={values.featured}
               onChange={(e) => setValues((p) => ({ ...p, featured: e.target.checked }))}
-              className="h-4 w-4 rounded border-line bg-obsidian accent-gold"
+              className="h-4 w-4 rounded border-[#DDD5C4] bg-white accent-[#C9A244]"
             />
             <span>Featured product</span>
           </label>
@@ -510,9 +510,9 @@ export default function ProductForm({
       {serverError && (
         <div
           role="alert"
-          className="flex gap-3 rounded-2xl border border-red-500/40 bg-red-950/60 px-5 py-4 text-sm text-red-200"
+          className="flex gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800"
         >
-          <TriangleAlert size={18} className="mt-0.5 shrink-0" />
+          <TriangleAlert size={18} className="mt-0.5 shrink-0 text-red-600" />
           <span>{serverError}</span>
         </div>
       )}
@@ -520,14 +520,14 @@ export default function ProductForm({
       <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-end">
         <Link
           to="/admin/products"
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-line bg-obsidian px-6 py-3 text-sm font-semibold text-silver transition-colors hover:border-gold/60 hover:text-ivory"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#DDD5C4] bg-white px-6 py-3 text-sm font-semibold text-[#5B564E] transition-colors hover:border-[#C9A244] hover:text-[#181613]"
         >
           Cancel
         </Link>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gold px-8 py-3 text-sm font-semibold tracking-wide text-obsidian transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#C9A244] px-8 py-3 text-sm font-semibold tracking-wide text-[#141311] transition-colors hover:bg-[#B89135] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>

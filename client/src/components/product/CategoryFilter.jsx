@@ -1,8 +1,10 @@
 import categories from '../../data/categories';
 
 const chip = (active) =>
-  `inline-flex min-h-[40px] shrink-0 items-center rounded-full border px-4 py-2 text-xs font-medium transition-colors sm:px-5 sm:text-sm ${
-    active ? 'border-gold bg-gold font-semibold text-obsidian' : 'border-line bg-charcoal text-silver hover:border-gold/55 hover:text-ivory'
+  `inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 py-2 text-xs font-medium transition-colors sm:min-h-[40px] sm:px-5 sm:text-sm ${
+    active
+      ? 'border-[#C9A244] bg-[#C9A244] font-semibold text-[#141311]'
+      : 'border-[#DDD5C4] bg-white text-[#5B564E] hover:border-[#C9A244]/70 hover:text-[#181613]'
   }`;
 
 export default function CategoryFilter({ active, onChange }) {

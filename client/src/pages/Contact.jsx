@@ -8,7 +8,7 @@ export default function Contact() {
   return (
     <>
       <PageHeader eyebrow="Contact Us" title="We’d love to hear from you" text="Questions, bulk orders or gifting ideas? Send us a message." />
-      <section className="py-14 md:py-20">
+      <section className="bg-white py-14 md:py-20">
         <Container className="grid gap-8 lg:grid-cols-5">
           <div className="lg:col-span-3"><ContactForm /></div>
           <div className="lg:col-span-2"><ContactInfo /></div>

@@ -4,10 +4,11 @@ const base =
   'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold tracking-wide transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed';
 
 const variants = {
-  gold: 'bg-gold text-obsidian hover:bg-gold-light hover:shadow-card',
-  dark: 'border border-gold/45 bg-charcoal-light text-ivory hover:border-gold hover:bg-gold hover:text-obsidian hover:shadow-card',
-  outline: 'border border-gold/60 text-gold-light hover:bg-gold hover:text-obsidian',
-  'outline-light': 'border border-ivory/40 text-ivory hover:border-gold hover:bg-ivory hover:text-obsidian',
+  gold: 'bg-[#C9A244] text-[#141311] shadow-[0_1px_4px_rgba(24,22,19,0.08)] hover:bg-[#B89135] hover:shadow-[0_4px_12px_rgba(201,162,68,0.2)]',
+  dark: 'border border-[#181613] bg-[#181613] text-white hover:border-[#B89135] hover:bg-[#C9A244] hover:text-[#141311]',
+  outline: 'border border-[#C9A244]/85 bg-white text-[#85641A] hover:bg-[#C9A244] hover:text-[#141311]',
+  'gold-outline': 'border border-[#C9A244]/85 bg-white text-[#85641A] hover:bg-[#C9A244] hover:text-[#141311]',
+  'outline-light': 'border border-[#DDD5C4] bg-white text-[#181613] hover:border-[#C9A244] hover:bg-[#FAF8F3]',
 };
 
 // Renders a router <Link> when `to` is set, an <a> when `href` is set, otherwise a <button>.

@@ -72,7 +72,7 @@ function getCategoryName(slug) {
 }
 
 const selectCls =
-  'min-h-[46px] w-full appearance-none rounded-xl border border-line bg-obsidian py-2.5 pl-4 pr-10 text-base text-ivory transition-colors focus:border-gold focus:outline-none sm:text-sm';
+  'min-h-[46px] w-full appearance-none rounded-xl border border-[#DDD5C4] bg-white py-2.5 pl-4 pr-10 text-base text-[#181613] transition-colors focus:border-[#C9A244] focus:outline-none sm:text-sm';
 
 export default function AdminProducts() {
   const location = useLocation();
@@ -307,22 +307,22 @@ export default function AdminProducts() {
       {/* A. Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow">Catalog</p>
+          <p className="eyebrow !text-[#8C6A1D]">Catalog</p>
           <div className="mt-1.5 flex flex-wrap items-baseline gap-3">
-            <h1 id="admin-products-heading" className="font-display text-3xl font-semibold sm:text-4xl">
+            <h1 id="admin-products-heading" className="font-display text-3xl font-semibold !text-[#181613] sm:text-4xl">
               Products
             </h1>
             {!loading && !error && (
               <span
                 role="status"
                 aria-live="polite"
-                className="rounded-full border border-line bg-charcoal px-3 py-0.5 text-xs font-medium text-silver"
+                className="rounded-full border border-[#DDD5C4] bg-[#FAF8F3] px-3 py-0.5 text-xs font-medium text-[#5B564E]"
               >
                 {totalProducts} {totalProducts === 1 ? 'product' : 'products'}
               </span>
             )}
           </div>
-          <p className="mt-1.5 text-sm text-silver">
+          <p className="mt-1.5 text-sm text-[#5B564E]">
             Browse and filter catalog items, weight variant prices, stock totals, and active status.
           </p>
         </div>
@@ -330,7 +330,7 @@ export default function AdminProducts() {
         <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
           <Link
             to="/admin/products/new"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-gold-light"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#C9A244] px-5 py-2.5 text-sm font-semibold text-[#141311] transition-colors hover:bg-[#B89135]"
           >
             <Plus size={16} />
             <span>Add Product</span>
@@ -339,7 +339,7 @@ export default function AdminProducts() {
             type="button"
             onClick={() => setRefreshTick((t) => t + 1)}
             disabled={loading}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-line bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#DDD5C4] bg-white px-5 py-2.5 text-sm font-medium text-[#181613] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
             <span>{loading ? 'Loading...' : 'Refresh'}</span>
@@ -350,17 +350,17 @@ export default function AdminProducts() {
       {notice && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-950/40 px-5 py-3.5 text-sm text-emerald-200"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm text-emerald-900"
         >
           <span className="flex items-center gap-2.5">
-            <CheckCircle2 size={18} className="shrink-0 text-emerald-400" />
+            <CheckCircle2 size={18} className="shrink-0 text-emerald-600" />
             <span>{notice}</span>
           </span>
           <button
             type="button"
             onClick={() => setNotice('')}
             aria-label="Dismiss message"
-            className="rounded-lg p-1 text-emerald-200/80 hover:bg-emerald-900/50 hover:text-ivory"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-emerald-700 hover:bg-emerald-100 hover:text-emerald-950"
           >
             <X size={16} />
           </button>
@@ -371,7 +371,7 @@ export default function AdminProducts() {
       <section
         role="search"
         aria-label="Filter products"
-        className="rounded-2xl border border-line bg-charcoal p-4 shadow-card sm:p-5"
+        className="rounded-2xl border border-[#EAE4D7] bg-[#FAF8F3] p-4 shadow-[0_2px_12px_rgba(24,22,19,0.04)] sm:p-5"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           <div className="relative sm:col-span-2 lg:col-span-5">
@@ -380,7 +380,7 @@ export default function AdminProducts() {
             </label>
             <Search
               size={17}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-silver"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B645A]"
             />
             <input
               id="admin-product-search"
@@ -388,14 +388,14 @@ export default function AdminProducts() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search by product name..."
-              className="min-h-[46px] w-full rounded-xl border border-line bg-obsidian py-2.5 pl-10 pr-10 text-base text-ivory placeholder:text-silver/70 transition-colors focus:border-gold focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+              className="min-h-[46px] w-full rounded-xl border border-[#DDD5C4] bg-white py-2.5 pl-10 pr-12 text-base text-[#181613] placeholder:text-[#8A8378] transition-colors focus:border-[#C9A244] focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput('')}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-silver hover:bg-charcoal-light hover:text-ivory"
+                className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-[#6B645A] hover:bg-[#FAF8F3] hover:text-[#181613]"
               >
                 <X size={15} />
               </button>
@@ -412,18 +412,18 @@ export default function AdminProducts() {
               onChange={handleCategoryChange}
               className={selectCls}
             >
-              <option value="all" className="bg-charcoal text-ivory">
+              <option value="all" className="bg-white text-[#181613]">
                 All Categories
               </option>
               {categories.map((c) => (
-                <option key={c.slug} value={c.slug} className="bg-charcoal text-ivory">
+                <option key={c.slug} value={c.slug} className="bg-white text-[#181613]">
                   {c.name}
                 </option>
               ))}
             </select>
             <ChevronDown
               size={16}
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-silver"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B645A]"
             />
           </div>
 
@@ -438,14 +438,14 @@ export default function AdminProducts() {
               className={selectCls}
             >
               {STATUS_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value} className="bg-charcoal text-ivory">
+                <option key={o.value} value={o.value} className="bg-white text-[#181613]">
                   {o.label}
                 </option>
               ))}
             </select>
             <ChevronDown
               size={16}
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-silver"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B645A]"
             />
           </div>
 
@@ -460,14 +460,14 @@ export default function AdminProducts() {
               className={selectCls}
             >
               {SORT_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value} className="bg-charcoal text-ivory">
+                <option key={o.value} value={o.value} className="bg-white text-[#181613]">
                   {o.label}
                 </option>
               ))}
             </select>
             <ChevronDown
               size={16}
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-silver"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B645A]"
             />
           </div>
         </div>
@@ -479,23 +479,23 @@ export default function AdminProducts() {
           role="status"
           aria-live="polite"
           aria-busy="true"
-          className="space-y-3 rounded-2xl border border-line bg-charcoal p-5 shadow-card"
+          className="space-y-3 rounded-2xl border border-[#EAE4D7] bg-white p-5 shadow-[0_2px_12px_rgba(24,22,19,0.04)]"
         >
           {[0, 1, 2, 3].map((row) => (
             <div
               key={row}
-              className="flex animate-pulse items-center justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0"
+              className="flex animate-pulse items-center justify-between gap-4 border-b border-[#EAE4D7] pb-4 last:border-0 last:pb-0"
             >
               <div className="flex items-center gap-3">
-                <div className="h-12 w-12 shrink-0 rounded-lg bg-obsidian-700" />
+                <div className="h-12 w-12 shrink-0 rounded-lg bg-[#FAF8F3]" />
                 <div className="space-y-2">
-                  <div className="h-4 w-40 rounded bg-obsidian-700" />
-                  <div className="h-3 w-24 rounded bg-obsidian-700" />
+                  <div className="h-4 w-40 rounded bg-[#EAE4D7]" />
+                  <div className="h-3 w-24 rounded bg-[#FAF8F3]" />
                 </div>
               </div>
-              <div className="hidden h-4 w-24 rounded bg-obsidian-700 sm:block" />
-              <div className="hidden h-4 w-20 rounded bg-obsidian-700 md:block" />
-              <div className="h-6 w-16 rounded-full bg-obsidian-700" />
+              <div className="hidden h-4 w-24 rounded bg-[#EAE4D7] sm:block" />
+              <div className="hidden h-4 w-20 rounded bg-[#FAF8F3] md:block" />
+              <div className="h-6 w-16 rounded-full bg-[#EAE4D7]" />
             </div>
           ))}
           <span className="sr-only">Loading products...</span>
@@ -506,19 +506,19 @@ export default function AdminProducts() {
       {!loading && error && (
         <div
           role="alert"
-          className="flex flex-col gap-4 rounded-2xl border border-red-500/40 bg-red-950/50 p-6 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-4 rounded-2xl border border-red-200 bg-red-50 p-6 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="flex items-start gap-3 text-sm text-red-200">
-            <TriangleAlert size={20} className="mt-0.5 shrink-0" />
+          <div className="flex items-start gap-3 text-sm text-red-800">
+            <TriangleAlert size={20} className="mt-0.5 shrink-0 text-red-600" />
             <div>
-              <p className="font-semibold text-ivory">Failed to load products</p>
-              <p className="mt-1 text-red-200/90">{error}</p>
+              <p className="font-semibold text-[#181613]">Failed to load products</p>
+              <p className="mt-1 text-red-700">{error}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setRefreshTick((t) => t + 1)}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-gold-light"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#C9A244] px-6 py-2.5 text-sm font-semibold text-[#141311] transition-colors hover:bg-[#B89135]"
           >
             <RefreshCw size={15} />
             <span>Retry</span>
@@ -530,15 +530,15 @@ export default function AdminProducts() {
       {!loading && !error && products.length === 0 && (
         <div
           role="status"
-          className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-charcoal px-6 py-14 text-center shadow-card"
+          className="flex flex-col items-center rounded-2xl border border-dashed border-[#DDD5C4] bg-[#FAF8F3] px-6 py-14 text-center shadow-[0_2px_12px_rgba(24,22,19,0.03)]"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/25 bg-obsidian text-gold">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#E2D6B8] bg-white text-[#8C6A1D]">
             {hasActiveFilters ? <Package size={22} /> : <Inbox size={22} />}
           </span>
-          <h2 className="mt-4 font-display text-2xl font-semibold text-ivory">
+          <h2 className="mt-4 font-display text-2xl font-semibold !text-[#181613]">
             {hasActiveFilters ? 'No matching products found' : 'No products in catalog yet'}
           </h2>
-          <p className="mt-2 max-w-md text-sm text-silver">
+          <p className="mt-2 max-w-md text-sm text-[#5B564E]">
             {hasActiveFilters
               ? 'No products matched your search or filter criteria. Try adjusting or resetting the filters.'
               : 'Products saved in your MongoDB database will appear here once added.'}
@@ -547,7 +547,7 @@ export default function AdminProducts() {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold/50 bg-obsidian px-6 py-2.5 text-sm font-semibold text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-obsidian"
+              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#C9A244]/85 bg-white px-6 py-2.5 text-sm font-semibold text-[#85641A] transition-colors hover:border-[#C9A244] hover:bg-[#C9A244] hover:text-[#141311]"
             >
               Reset Filters
             </button>
@@ -563,11 +563,11 @@ export default function AdminProducts() {
             tabIndex={0}
             role="region"
             aria-labelledby="admin-products-heading"
-            className="hidden overflow-x-auto rounded-2xl border border-line bg-charcoal shadow-card lg:block"
+            className="hidden overflow-x-auto rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_2px_12px_rgba(24,22,19,0.04)] lg:block"
           >
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-line bg-obsidian-900 text-xs font-semibold uppercase tracking-wider text-silver">
+                <tr className="border-b border-[#EAE4D7] bg-[#FAF8F3] text-xs font-semibold uppercase tracking-wider text-[#5B564E]">
                   <th scope="col" className="px-5 py-3.5">Product</th>
                   <th scope="col" className="px-4 py-3.5">Category</th>
                   <th scope="col" className="px-4 py-3.5">Price Range</th>
@@ -576,7 +576,7 @@ export default function AdminProducts() {
                   <th scope="col" className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-[#EAE4D7]">
                 {products.map((product) => {
                   const key = product._id || product.id || product.slug;
                   const priceLabel = getPriceRangeLabel(product.variants);
@@ -585,10 +585,10 @@ export default function AdminProducts() {
                   const variantCount = Array.isArray(product.variants) ? product.variants.length : 0;
 
                   return (
-                    <tr key={key} className="transition-colors hover:bg-charcoal-light/60">
+                    <tr key={key} className="transition-colors hover:bg-[#FAF8F3]/80">
                       <th scope="row" className="px-5 py-4 font-normal">
                         <div className="flex items-center gap-3.5">
-                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-line bg-obsidian">
+                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-[#EAE4D7] bg-[#FAF8F3]">
                             <ProductImage
                               src={product.image || product.images?.[0] || ''}
                               alt={product.name || 'Product'}
@@ -597,35 +597,35 @@ export default function AdminProducts() {
                             />
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate font-semibold text-ivory">
+                            <p className="truncate font-semibold text-[#181613]">
                               {product.name || 'Unnamed Product'}
                             </p>
-                            <p className="truncate text-xs text-silver">
+                            <p className="truncate text-xs text-[#6B645A]">
                               {product.slug ? `/${product.slug}` : 'No slug'}
                             </p>
                           </div>
                         </div>
                       </th>
-                      <td className="whitespace-nowrap px-4 py-4 text-silver">
+                      <td className="whitespace-nowrap px-4 py-4 text-[#5B564E]">
                         {getCategoryName(product.category)}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-4 font-medium tabular-nums text-ivory">
+                      <td className="whitespace-nowrap px-4 py-4 font-medium tabular-nums text-[#181613]">
                         {priceLabel}
                       </td>
                       <td className="whitespace-nowrap px-4 py-4 tabular-nums">
                         {totalStock === null ? (
-                          <span className="text-silver">—</span>
+                          <span className="text-[#6B645A]">—</span>
                         ) : (
                           <div className="flex items-center gap-2">
                             <span
                               className={`font-medium ${
-                                lowStock ? 'text-amber-300' : 'text-ivory'
+                                lowStock ? 'text-amber-700' : 'text-[#181613]'
                               }`}
                             >
                               {totalStock} {totalStock === 1 ? 'unit' : 'units'}
                             </span>
                             {variantCount > 0 && (
-                              <span className="text-xs text-silver">
+                              <span className="text-xs text-[#6B645A]">
                                 ({variantCount} {variantCount === 1 ? 'var' : 'vars'})
                               </span>
                             )}
@@ -637,14 +637,14 @@ export default function AdminProducts() {
                           <span
                             className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                               product.isActive
-                                ? 'border-emerald-500/40 bg-emerald-950/50 text-emerald-300'
-                                : 'border-line bg-obsidian text-silver'
+                                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                                : 'border-[#DDD5C4] bg-[#FAF8F3] text-[#5B564E]'
                             }`}
                           >
                             {product.isActive ? 'Active' : 'Inactive'}
                           </span>
                           {product.featured && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 text-xs font-medium text-gold-light">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#C9A244]/45 bg-[#C9A244]/10 px-2.5 py-0.5 text-xs font-medium text-[#8C6A1D]">
                               <Star size={11} className="fill-current" />
                               Featured
                             </span>
@@ -657,14 +657,14 @@ export default function AdminProducts() {
                             type="button"
                             onClick={() => handleOpenToggleDialog(product)}
                             aria-label={`${product.isActive ? 'Deactivate' : 'Activate'} ${product.name || 'product'}`}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-obsidian px-3.5 py-1.5 text-xs font-semibold text-silver transition-colors hover:border-gold/60 hover:text-gold-light"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#DDD5C4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5B564E] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D]"
                           >
                             <Power size={13} />
                             <span>{product.isActive ? 'Deactivate' : 'Activate'}</span>
                           </button>
                           <Link
                             to={`/admin/products/${encodeURIComponent(key)}/edit`}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-obsidian px-3.5 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#DDD5C4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#181613] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D]"
                           >
                             <Pencil size={13} />
                             <span>Edit</span>
@@ -673,7 +673,7 @@ export default function AdminProducts() {
                             type="button"
                             onClick={() => handleOpenDeleteDialog(product)}
                             aria-label={`Delete ${product.name || 'product'}`}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-obsidian px-3.5 py-1.5 text-xs font-semibold text-silver transition-colors hover:border-red-400/60 hover:text-red-300"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#DDD5C4] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5B564E] transition-colors hover:border-red-400 hover:text-red-600"
                           >
                             <Trash2 size={13} />
                             <span>Delete</span>
@@ -698,10 +698,10 @@ export default function AdminProducts() {
               return (
                 <li
                   key={key}
-                  className="rounded-2xl border border-line bg-charcoal p-4 shadow-card"
+                  className="rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_2px_10px_rgba(24,22,19,0.04)]"
                 >
                   <div className="flex items-start gap-3.5">
-                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-line bg-obsidian">
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF8F3]">
                       <ProductImage
                         src={product.image || product.images?.[0] || ''}
                         alt={product.name || 'Product'}
@@ -710,24 +710,24 @@ export default function AdminProducts() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold text-ivory">
+                      <p className="truncate font-semibold text-[#181613]">
                         {product.name || 'Unnamed Product'}
                       </p>
-                      <p className="mt-0.5 truncate text-xs text-silver">
+                      <p className="mt-0.5 truncate text-xs text-[#6B645A]">
                         {getCategoryName(product.category)} · {product.slug ? `/${product.slug}` : 'No slug'}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         <span
                           className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                             product.isActive
-                              ? 'border-emerald-500/40 bg-emerald-950/50 text-emerald-300'
-                              : 'border-line bg-obsidian text-silver'
+                              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                              : 'border-[#DDD5C4] bg-[#FAF8F3] text-[#5B564E]'
                           }`}
                         >
                           {product.isActive ? 'Active' : 'Inactive'}
                         </span>
                         {product.featured && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 text-xs font-medium text-gold-light">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#C9A244]/45 bg-[#C9A244]/10 px-2.5 py-0.5 text-xs font-medium text-[#8C6A1D]">
                             <Star size={11} className="fill-current" />
                             Featured
                           </span>
@@ -736,31 +736,31 @@ export default function AdminProducts() {
                     </div>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-3 text-sm">
+                  <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#EAE4D7] pt-3 text-sm">
                     <div>
-                      <p className="text-xs text-silver">Price Range</p>
-                      <p className="mt-0.5 font-medium tabular-nums text-ivory">{priceLabel}</p>
+                      <p className="text-xs text-[#6B645A]">Price Range</p>
+                      <p className="mt-0.5 font-medium tabular-nums text-[#181613]">{priceLabel}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-silver">Total Stock</p>
-                      <p className={`mt-0.5 font-medium tabular-nums ${lowStock ? 'text-amber-300' : 'text-ivory'}`}>
+                      <p className="text-xs text-[#6B645A]">Total Stock</p>
+                      <p className={`mt-0.5 font-medium tabular-nums ${lowStock ? 'text-amber-700' : 'text-[#181613]'}`}>
                         {totalStock === null ? '—' : `${totalStock} ${totalStock === 1 ? 'unit' : 'units'}`}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3">
+                  <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#EAE4D7] pt-3 sm:grid-cols-3">
                     <button
                       type="button"
                       onClick={() => handleOpenToggleDialog(product)}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-line bg-obsidian px-3 py-2 text-xs font-semibold text-silver transition-colors hover:border-gold/60 hover:text-gold-light"
+                      className="col-span-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#DDD5C4] bg-white px-3 py-2 text-xs font-semibold text-[#5B564E] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D] sm:col-span-1"
                     >
                       <Power size={13} />
                       <span>{product.isActive ? 'Deactivate' : 'Activate'}</span>
                     </button>
                     <Link
                       to={`/admin/products/${encodeURIComponent(key)}/edit`}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-line bg-obsidian px-3 py-2 text-xs font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#DDD5C4] bg-white px-3 py-2 text-xs font-semibold text-[#181613] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D]"
                     >
                       <Pencil size={13} />
                       <span>Edit</span>
@@ -768,7 +768,7 @@ export default function AdminProducts() {
                     <button
                       type="button"
                       onClick={() => handleOpenDeleteDialog(product)}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-line bg-obsidian px-3 py-2 text-xs font-semibold text-silver transition-colors hover:border-red-400/60 hover:text-red-300"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#DDD5C4] bg-white px-3 py-2 text-xs font-semibold text-[#5B564E] transition-colors hover:border-red-400 hover:text-red-600"
                     >
                       <Trash2 size={13} />
                       <span>Delete</span>
@@ -780,12 +780,12 @@ export default function AdminProducts() {
           </ul>
 
           {/* G. Pagination Bar */}
-          <div className="flex flex-col gap-4 rounded-2xl border border-line bg-charcoal px-4 py-3.5 shadow-card sm:flex-row sm:items-center sm:justify-between sm:px-5">
-            <div className="flex flex-wrap items-center gap-3 text-xs text-silver sm:text-sm">
+          <div className="flex flex-col gap-4 rounded-2xl border border-[#EAE4D7] bg-[#FAF8F3] px-4 py-3.5 shadow-[0_2px_10px_rgba(24,22,19,0.03)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-[#5B564E] sm:text-sm">
               <span className="tabular-nums">
-                Page <strong className="text-ivory">{currentPage}</strong> of{' '}
-                <strong className="text-ivory">{Math.max(1, totalPages)}</strong>
-                <span className="mx-2 text-line">|</span>
+                Page <strong className="text-[#181613]">{currentPage}</strong> of{' '}
+                <strong className="text-[#181613]">{Math.max(1, totalPages)}</strong>
+                <span className="mx-2 text-[#DDD5C4]">|</span>
                 {totalProducts} total {totalProducts === 1 ? 'product' : 'products'}
               </span>
 
@@ -797,17 +797,17 @@ export default function AdminProducts() {
                   id="admin-product-limit"
                   value={limit}
                   onChange={handleLimitChange}
-                  className="min-h-[40px] appearance-none rounded-lg border border-line bg-obsidian py-1.5 pl-3 pr-8 text-xs text-ivory transition-colors focus:border-gold focus:outline-none"
+                  className="min-h-[44px] appearance-none rounded-lg border border-[#DDD5C4] bg-white py-1.5 pl-3 pr-8 text-base text-[#181613] transition-colors focus:border-[#C9A244] focus:outline-none sm:min-h-[40px] sm:text-xs"
                 >
                   {LIMIT_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt} className="bg-charcoal text-ivory">
+                    <option key={opt} value={opt} className="bg-white text-[#181613]">
                       {opt} / page
                     </option>
                   ))}
                 </select>
                 <ChevronDown
                   size={14}
-                  className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-silver"
+                  className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[#6B645A]"
                 />
               </div>
             </div>
@@ -817,7 +817,7 @@ export default function AdminProducts() {
                 type="button"
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage <= 1 || loading}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-obsidian px-4 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#DDD5C4] bg-white px-4 py-1.5 text-xs font-semibold text-[#181613] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D] disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[40px]"
               >
                 <ChevronLeft size={15} />
                 <span>Previous</span>
@@ -826,7 +826,7 @@ export default function AdminProducts() {
                 type="button"
                 onClick={() => setPage((p) => Math.min(Math.max(1, totalPages), p + 1))}
                 disabled={currentPage >= totalPages || loading}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-obsidian px-4 py-1.5 text-xs font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#DDD5C4] bg-white px-4 py-1.5 text-xs font-semibold text-[#181613] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D] disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[40px]"
               >
                 <span>Next</span>
                 <ChevronRight size={15} />

@@ -11,11 +11,11 @@ export default function RatingStars({ rating = 0, reviews = 0 }) {
           <Star
             key={n}
             size={14}
-            className={n <= Math.round(safeRating) ? 'fill-gold text-gold' : 'text-obsidian-700'}
+            className={n <= Math.round(safeRating) ? 'fill-[#C9A244] text-[#C9A244]' : 'text-[#E3DCCD]'}
           />
         ))}
       </div>
-      <span className="text-xs text-silver">
+      <span className="text-xs text-[#5B564E]">
         {safeRating.toFixed(1)}
         {safeReviews ? ` (${safeReviews})` : ''}
       </span>

@@ -132,9 +132,9 @@ export default function Shop() {
         text="Premium dry fruits and nuts, handpicked for quality and packed fresh."
       />
 
-      <section className="py-10 sm:py-12 md:py-16">
+      <section className="bg-white py-10 sm:py-12 md:py-16">
         <Container>
-          <div className="border-b border-line pb-6">
+          <div className="border-b border-[#EAE4D7] pb-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="w-full md:w-80 lg:w-96"><SearchBar value={search} onChange={setSearch} /></div>
               <SortSelect value={sort} onChange={handleSortChange} />
@@ -143,13 +143,13 @@ export default function Shop() {
           </div>
 
           {!loading && !error && (
-            <p className="mt-7 text-sm text-silver" role="status" aria-live="polite">
+            <p className="mt-7 text-sm text-[#5B564E]" role="status" aria-live="polite">
               Showing{' '}
-              <strong className="font-medium text-ivory">
+              <strong className="font-medium text-[#181613]">
                 {totalPages > 1 ? `${products.length} of ${totalProducts}` : totalProducts}
               </strong>{' '}
               product{totalProducts === 1 ? '' : 's'}
-              {activeName ? <> in <span className="text-gold-light">{activeName}</span></> : ''}
+              {activeName ? <> in <span className="font-medium text-[#8C6A1D]">{activeName}</span></> : ''}
               {debouncedSearch ? ` for “${debouncedSearch}”` : ''}
             </p>
           )}
@@ -159,23 +159,23 @@ export default function Shop() {
               role="status"
               aria-live="polite"
               aria-busy="true"
-              className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4"
             >
               {[0, 1, 2, 3].map((slot) => (
                 <div
                   key={slot}
-                  className="animate-pulse overflow-hidden rounded-none border border-line bg-charcoal shadow-card"
+                  className="animate-pulse overflow-hidden rounded-xl border border-[#EAE4D7] bg-white shadow-[0_2px_12px_rgba(24,22,19,0.04)]"
                 >
-                  <div className="aspect-square w-full bg-obsidian-900" />
-                  <div className="space-y-3 p-4 sm:p-5">
-                    <div className="h-3 w-20 bg-obsidian-700" />
-                    <div className="h-5 w-3/4 bg-obsidian-700" />
-                    <div className="h-3.5 w-full bg-obsidian-700" />
+                  <div className="aspect-square w-full bg-[#FAF8F3]" />
+                  <div className="space-y-2.5 p-2.5 min-[375px]:p-3 sm:space-y-3 sm:p-5">
+                    <div className="h-3 w-20 bg-[#EAE4D7]" />
+                    <div className="h-5 w-3/4 bg-[#EAE4D7]" />
+                    <div className="h-3.5 w-full bg-[#EAE4D7]" />
                     <div className="flex gap-2 pt-2">
-                      <div className="h-8 w-16 rounded-full bg-obsidian-700" />
-                      <div className="h-8 w-16 rounded-full bg-obsidian-700" />
+                      <div className="h-8 w-16 rounded-full bg-[#EAE4D7]" />
+                      <div className="h-8 w-16 rounded-full bg-[#EAE4D7]" />
                     </div>
-                    <div className="mt-2 h-12 w-full rounded-full bg-obsidian-700" />
+                    <div className="mt-2 h-12 w-full rounded-full bg-[#EAE4D7]" />
                   </div>
                 </div>
               ))}
@@ -186,13 +186,13 @@ export default function Shop() {
           {!loading && error && (
             <div
               role="alert"
-              className="mt-7 flex flex-col gap-4 rounded-2xl border border-red-500/40 bg-red-950/50 p-6 sm:flex-row sm:items-center sm:justify-between"
+              className="mt-7 flex flex-col gap-4 rounded-2xl border border-red-200 bg-red-50 p-6 sm:flex-row sm:items-center sm:justify-between"
             >
-              <div className="flex items-start gap-3 text-sm text-red-200">
-                <TriangleAlert size={20} className="mt-0.5 shrink-0" />
+              <div className="flex items-start gap-3 text-sm text-red-800">
+                <TriangleAlert size={20} className="mt-0.5 shrink-0 text-red-600" />
                 <div>
-                  <p className="font-semibold text-ivory">Could not load products</p>
-                  <p className="mt-1 text-red-200/90">{error}</p>
+                  <p className="font-semibold text-[#181613]">Could not load products</p>
+                  <p className="mt-1 text-red-700">{error}</p>
                 </div>
               </div>
               <Button
@@ -209,24 +209,24 @@ export default function Shop() {
 
           {!loading && !error && products.length > 0 && (
             <>
-              <div className="mt-6 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 items-stretch gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                 {products.map((p) => (
                   <ProductCard key={p._id || p.id || p.slug} product={p} />
                 ))}
               </div>
 
               {totalPages > 1 && (
-                <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
-                  <p className="text-sm text-silver">
-                    Page <strong className="text-ivory">{currentPage}</strong> of{' '}
-                    <strong className="text-ivory">{totalPages}</strong>
+                <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#EAE4D7] pt-6 sm:flex-row">
+                  <p className="text-sm text-[#5B564E]">
+                    Page <strong className="text-[#181613]">{currentPage}</strong> of{' '}
+                    <strong className="text-[#181613]">{totalPages}</strong>
                   </p>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage <= 1 || loading}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-charcoal px-5 py-2 text-xs font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-45"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#DDD5C4] bg-white px-5 py-2 text-xs font-semibold text-[#181613] transition-colors hover:border-[#C9A244]/70 hover:text-[#8C6A1D] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <ChevronLeft size={15} />
                       <span>Previous</span>
@@ -235,7 +235,7 @@ export default function Shop() {
                       type="button"
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                       disabled={currentPage >= totalPages || loading}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-charcoal px-5 py-2 text-xs font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-45"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#DDD5C4] bg-white px-5 py-2 text-xs font-semibold text-[#181613] transition-colors hover:border-[#C9A244]/70 hover:text-[#8C6A1D] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <span>Next</span>
                       <ChevronRight size={15} />
@@ -247,17 +247,17 @@ export default function Shop() {
           )}
 
           {!loading && !error && products.length === 0 && (
-            <div className="mt-6 rounded-2xl border border-dashed border-line bg-charcoal px-6 py-16 text-center">
-              <h2 className="text-2xl font-semibold">
+            <div className="mt-6 rounded-2xl border border-dashed border-[#DDD5C4] bg-[#FAF8F3] px-6 py-16 text-center">
+              <h2 className="text-2xl font-semibold !text-[#181613]">
                 {hasActiveFilters ? 'No products found' : 'No products available yet'}
               </h2>
-              <p className="mx-auto mt-3 max-w-sm text-sm text-silver">
+              <p className="mx-auto mt-3 max-w-sm text-sm text-[#5B564E]">
                 {hasActiveFilters
                   ? 'Try a different search term or browse another category.'
                   : 'Please check back soon for freshly stocked dry fruits and nuts.'}
               </p>
               {hasActiveFilters && (
-                <Button variant="dark" onClick={resetAll} className="mt-6">Reset filters</Button>
+                <Button variant="gold" onClick={resetAll} className="mt-6">Reset filters</Button>
               )}
             </div>
           )}

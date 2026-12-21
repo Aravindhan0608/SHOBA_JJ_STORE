@@ -45,7 +45,7 @@ export default function ToggleProductStatusDialog({
       aria-labelledby="toggle-status-title"
       aria-describedby="toggle-status-description"
       onCancel={handleCancel}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-line bg-charcoal p-0 text-ivory shadow-lift backdrop:bg-black/80 backdrop:backdrop-blur-[2px]"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-[#EAE4D7] bg-white p-0 text-[#181613] shadow-[0_18px_40px_rgba(24,22,19,0.16)] backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
     >
       {isOpen && (
         <div className="space-y-5 p-6 sm:p-7">
@@ -53,23 +53,23 @@ export default function ToggleProductStatusDialog({
             <span
               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
                 nextActive
-                  ? 'border-emerald-500/40 bg-emerald-950/60 text-emerald-300'
-                  : 'border-amber-500/40 bg-amber-950/50 text-amber-300'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                  : 'border-amber-200 bg-amber-50 text-amber-700'
               }`}
             >
               <Power size={20} />
             </span>
             <div className="min-w-0">
-              <h2 id="toggle-status-title" className="font-display text-xl font-semibold text-ivory sm:text-2xl">
+              <h2 id="toggle-status-title" className="font-display text-xl font-semibold !text-[#181613] sm:text-2xl">
                 {nextActive ? 'Activate' : 'Deactivate'} &ldquo;{productName}&rdquo;?
               </h2>
-              <p className="mt-2 text-xs font-medium text-silver">
-                Status change: <span className="text-ivory">{currentLabel}</span> →{' '}
-                <span className={nextActive ? 'text-emerald-300' : 'text-amber-300'}>
+              <p className="mt-2 text-xs font-medium text-[#5B564E]">
+                Status change: <span className="font-semibold text-[#181613]">{currentLabel}</span> →{' '}
+                <span className={`font-semibold ${nextActive ? 'text-emerald-700' : 'text-amber-700'}`}>
                   {targetLabel}
                 </span>
               </p>
-              <p id="toggle-status-description" className="mt-2 text-sm leading-relaxed text-silver">
+              <p id="toggle-status-description" className="mt-2 text-sm leading-relaxed text-[#5B564E]">
                 {nextActive
                   ? 'Activating this product makes it visible on the public storefront catalog for customers to browse.'
                   : 'Deactivating this product hides it from the public storefront catalog while preserving its details, variants, and order history.'}
@@ -80,9 +80,9 @@ export default function ToggleProductStatusDialog({
           {error && (
             <div
               role="alert"
-              className="flex gap-2.5 rounded-xl border border-red-500/40 bg-red-950/60 px-4 py-3 text-xs text-red-200 sm:text-sm"
+              className="flex gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800 sm:text-sm"
             >
-              <TriangleAlert size={16} className="mt-0.5 shrink-0" />
+              <TriangleAlert size={16} className="mt-0.5 shrink-0 text-red-600" />
               <span>{error}</span>
             </div>
           )}
@@ -93,7 +93,7 @@ export default function ToggleProductStatusDialog({
               autoFocus
               disabled={toggling}
               onClick={() => !toggling && onCancel?.()}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-line bg-obsidian px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#DDD5C4] bg-white px-5 py-2.5 text-sm font-semibold text-[#181613] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
@@ -103,8 +103,8 @@ export default function ToggleProductStatusDialog({
               onClick={() => !toggling && onConfirm?.()}
               className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
                 nextActive
-                  ? 'bg-gold text-obsidian hover:bg-gold-light'
-                  : 'border border-amber-500/50 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30'
+                  ? 'bg-[#C9A244] text-[#141311] hover:bg-[#B89135]'
+                  : 'border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
               }`}
             >
               {toggling ? (

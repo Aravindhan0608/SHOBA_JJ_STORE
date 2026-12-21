@@ -40,19 +40,19 @@ export default function DeleteProductDialog({
       aria-labelledby="delete-product-title"
       aria-describedby="delete-product-warning"
       onCancel={handleCancel}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-line bg-charcoal p-0 text-ivory shadow-lift backdrop:bg-black/80 backdrop:backdrop-blur-[2px]"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-[#EAE4D7] bg-white p-0 text-[#181613] shadow-[0_18px_40px_rgba(24,22,19,0.16)] backdrop:bg-black/45 backdrop:backdrop-blur-[2px]"
     >
       {isOpen && (
         <div className="space-y-5 p-6 sm:p-7">
           <div className="flex items-start gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-500/40 bg-red-950/60 text-red-300">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-red-600">
               <Trash2 size={20} />
             </span>
             <div className="min-w-0">
-              <h2 id="delete-product-title" className="font-display text-xl font-semibold text-ivory sm:text-2xl">
+              <h2 id="delete-product-title" className="font-display text-xl font-semibold !text-[#181613] sm:text-2xl">
                 Delete &ldquo;{productName}&rdquo;?
               </h2>
-              <p id="delete-product-warning" className="mt-2 text-sm leading-relaxed text-silver">
+              <p id="delete-product-warning" className="mt-2 text-sm leading-relaxed text-[#5B564E]">
                 This permanently removes the product and all of its variants from the database and cannot be undone.
               </p>
             </div>
@@ -61,9 +61,9 @@ export default function DeleteProductDialog({
           {error && (
             <div
               role="alert"
-              className="flex gap-2.5 rounded-xl border border-red-500/40 bg-red-950/60 px-4 py-3 text-xs text-red-200 sm:text-sm"
+              className="flex gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800 sm:text-sm"
             >
-              <TriangleAlert size={16} className="mt-0.5 shrink-0" />
+              <TriangleAlert size={16} className="mt-0.5 shrink-0 text-red-600" />
               <span>{error}</span>
             </div>
           )}
@@ -74,7 +74,7 @@ export default function DeleteProductDialog({
               autoFocus
               disabled={deleting}
               onClick={() => !deleting && onCancel?.()}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-line bg-obsidian px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#DDD5C4] bg-white px-5 py-2.5 text-sm font-semibold text-[#181613] transition-colors hover:border-[#C9A244] hover:text-[#8C6A1D] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
@@ -82,7 +82,7 @@ export default function DeleteProductDialog({
               type="button"
               disabled={deleting}
               onClick={() => !deleting && onConfirm?.()}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-red-500/50 bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-red-600 bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {deleting ? (
                 <>

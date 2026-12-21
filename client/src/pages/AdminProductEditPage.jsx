@@ -98,14 +98,14 @@ export default function AdminProductEditPage() {
       <div>
         <Link
           to="/admin/products"
-          className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-silver transition-colors hover:text-gold-light"
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#5B564E] transition-colors hover:text-[#8C6A1D]"
         >
           <ArrowLeft size={16} />
           <span>Back to Products</span>
         </Link>
-        <p className="eyebrow mt-4">Catalog</p>
-        <h1 className="mt-1.5 font-display text-3xl font-semibold sm:text-4xl">Edit Product</h1>
-        <p className="mt-1.5 text-sm text-silver">
+        <p className="eyebrow mt-4 !text-[#8C6A1D]">Catalog</p>
+        <h1 className="mt-1.5 font-display text-3xl font-semibold !text-[#181613] sm:text-4xl">Edit Product</h1>
+        <p className="mt-1.5 text-sm text-[#5B564E]">
           Update product details, pricing, weight variants, stock levels, and image URLs.
         </p>
       </div>
@@ -115,28 +115,28 @@ export default function AdminProductEditPage() {
           role="status"
           aria-live="polite"
           aria-busy="true"
-          className="flex flex-col items-center rounded-2xl border border-line bg-charcoal p-10 text-center shadow-card"
+          className="flex flex-col items-center rounded-2xl border border-[#EAE4D7] bg-white p-10 text-center shadow-[0_2px_12px_rgba(24,22,19,0.04)]"
         >
-          <Loader2 size={28} className="animate-spin text-gold" />
-          <p className="mt-4 text-sm font-medium text-silver">Loading product details...</p>
+          <Loader2 size={28} className="animate-spin text-[#C9A244]" />
+          <p className="mt-4 text-sm font-medium text-[#5B564E]">Loading product details...</p>
         </div>
       )}
 
       {!loading && notFound && (
         <div
           role="status"
-          className="flex flex-col items-center rounded-2xl border border-line bg-charcoal p-10 text-center shadow-card"
+          className="flex flex-col items-center rounded-2xl border border-[#EAE4D7] bg-[#FAF8F3] p-10 text-center shadow-[0_2px_12px_rgba(24,22,19,0.04)]"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/25 bg-obsidian text-gold">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#E2D6B8] bg-white text-[#8C6A1D]">
             <PackageX size={22} />
           </span>
-          <h2 className="mt-4 font-display text-2xl font-semibold text-ivory">Product not found</h2>
-          <p className="mt-2 max-w-md text-sm text-silver">
+          <h2 className="mt-4 font-display text-2xl font-semibold !text-[#181613]">Product not found</h2>
+          <p className="mt-2 max-w-md text-sm text-[#5B564E]">
             The requested product could not be found or the identifier is invalid.
           </p>
           <Link
             to="/admin/products"
-            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold/50 bg-obsidian px-6 py-2.5 text-sm font-semibold text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-obsidian"
+            className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#C9A244]/85 bg-white px-6 py-2.5 text-sm font-semibold text-[#85641A] transition-colors hover:border-[#C9A244] hover:bg-[#C9A244] hover:text-[#141311]"
           >
             Back to Products
           </Link>
@@ -146,19 +146,19 @@ export default function AdminProductEditPage() {
       {!loading && !notFound && loadError && (
         <div
           role="alert"
-          className="flex flex-col gap-4 rounded-2xl border border-red-500/40 bg-red-950/50 p-6 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-4 rounded-2xl border border-red-200 bg-red-50 p-6 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="flex items-start gap-3 text-sm text-red-200">
-            <TriangleAlert size={20} className="mt-0.5 shrink-0" />
+          <div className="flex items-start gap-3 text-sm text-red-800">
+            <TriangleAlert size={20} className="mt-0.5 shrink-0 text-red-600" />
             <div>
-              <p className="font-semibold text-ivory">Failed to load product</p>
-              <p className="mt-1 text-red-200/90">{loadError}</p>
+              <p className="font-semibold text-[#181613]">Failed to load product</p>
+              <p className="mt-1 text-red-700">{loadError}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={loadProduct}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-gold-light"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#C9A244] px-6 py-2.5 text-sm font-semibold text-[#141311] transition-colors hover:bg-[#B89135]"
           >
             <RefreshCw size={15} />
             <span>Retry</span>
